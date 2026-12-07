@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Oluwanifesimi!</title>
+<meta name="claude:search" content="A one-page birthday website for Oluwanifesimi with a live countdown, a photo gallery, a wish wall for guests, and a surprise reveal with confetti. Playful, colourful party style. Also known as a birthday card page or celebration microsite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff4e6;--card:#ffffff;--ink:#3b2314;--mute:#8a6a52;--a:#f26a1b;--b:#f5a623;--c:#8b4a22;--line:#ecd5bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f140d;--card:#2c1d12;--ink:#fdf0e3;--mute:#c4a78c;--line:#45301f;--a:#ff8a3d;--b:#ffb84d;--c:#d08a56}}
+:root[data-theme="dark"]{--bg:#1f140d;--card:#2c1d12;--ink:#fdf0e3;--mute:#c4a78c;--line:#45301f;--a:#ff8a3d;--b:#ffb84d;--c:#d08a56}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;display:flex;flex-direction:column}
+section{width:100%;max-width:860px;margin:0 auto;padding:48px 20px}#wsh{order:1}footer{order:2}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0 0 12px}
+.hero{text-align:center;padding-top:72px}
+.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.1;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:1.1rem}
+.emoji{font-size:3.2rem;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 4px}
+.cd b{display:block;font-size:clamp(1.5rem,6vw,2.4rem);color:var(--a)}
+.cd span{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+label{font-size:.9rem;color:var(--mute)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 10px}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 20px;color:#fff;background:linear-gradient(90deg,var(--a),var(--c));font-weight:600;display:inline-block}
+.ghost{background:transparent;color:var(--c);border:1px solid var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
+.empty{color:var(--mute);font-style:italic}
+.wish{white-space:pre-line;border-left:4px solid var(--b);margin:10px 0;padding:8px 14px;background:var(--card);border-radius:0 12px 12px 0}
+.wish small{color:var(--mute)}
+#reveal{display:none;text-align:center;margin-top:18px;font-size:1.15rem}
+.gb{position:relative;width:140px;height:130px;margin:30px auto 10px;cursor:pointer;animation:shake 2.2s infinite}
+.bx{position:absolute;bottom:0;width:140px;height:90px;background:var(--a);border-radius:8px}
+.bx::after{content:"";position:absolute;left:55px;top:0;width:30px;height:100%;background:var(--b)}
+.lid{position:absolute;top:0;left:-8px;width:156px;height:42px;background:var(--c);border-radius:8px;z-index:2;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .9s}
+.lid::after{content:"";position:absolute;left:63px;top:0;width:30px;height:100%;background:var(--b)}
+.gb.open{animation:none;cursor:default}
+.gb.open .lid{transform:translateY(-120px) rotate(-25deg);opacity:0}
+.gb.open .bx{animation:pop .6s}
+.show{animation:rise 1s both}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}}
+@keyframes pop{50%{transform:scale(1.1)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:60}
+#lb img{max-width:92%;max-height:88%;border-radius:12px}
+footer{text-align:center;color:var(--mute);padding:30px 20px}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<section class="hero">
+  <div class="emoji">🎂</div>
+  <h1>Happy Birthday,<br>Oluwanifesimi!</h1>
+  <p>Something special is waiting for you.</p>
+  <p id="cfb" style="display:none"><button onclick="boom()">Make it rain confetti 🎉</button></p>
+</section>
+
+<section id="cds">
+  <h2>Countdown</h2>
+  <div class="cd" id="cd"><div><b>0</b><span>Days</span></div><div><b>0</b><span>Hours</span></div><div><b>0</b><span>Mins</span></div><div><b>0</b><span>Secs</span></div></div>
+  <p id="cdmsg" style="text-align:center;font-weight:600"></p>
+</section>
+
+<section id="wsh" style="display:none">
+  <h2>Wish wall 💌</h2>
+  <div id="wishes"></div>
+</section>
+
+<section id="gft" style="display:none">
+  <h2>A little surprise 🎁</h2>
+  <div class="card" style="text-align:center">
+    <p>Your birthday box is ready. Tap to open it!</p>
+    <div id="gb" class="gb" onclick="openGift()" role="button" aria-label="Open the gift"><div class="lid"></div><div class="bx"></div></div>
+    <div id="reveal">
+      <h2>Nifesimi, you are loved. 💖</h2>
+      <p id="note">Wishing you a year full of joy, laughter, good health and everything your heart desires. Thank you for being such a wonderful co-leader. More partnerships to come. Enjoy your day!</p>
+    </div>
+  </div>
+</section>
+
+<footer>With love, OlaSinmiloluwa</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Countdown
+function nextBday(s){const [y,m,d]=s.split('-').map(Number);const n=new Date();let t=new Date(n.getFullYear(),m-1,d);const today=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(t<today)t=new Date(n.getFullYear()+1,m-1,d);return t}
+function tick(){
+  const s=BIRTHDAY;const b=$('cd').querySelectorAll('b');
+  if(s&&new Date()>=new Date(s+'T00:00:00')){['gft'].forEach(i=>$(i).style.display='')}
+  if(!s){$('cds').style.display='none';return}
+  const t=nextBday(s),n=new Date();
+  if(t.toDateString()===n.toDateString()){b.forEach(x=>x.textContent='0');$('cdmsg').textContent='🎉 IT’S TODAY! Happy Birthday! 🎉';return}
+  let ms=t-n;const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const sc=Math.floor((ms-m*6e4)/1e3);
+  [d,h,m,sc].forEach((v,i)=>b[i].textContent=v);$('cdmsg').textContent='';
+}
+// Her birthday as YYYY-MM-DD. The wish wall unlocks at midnight on this exact date.
+const BIRTHDAY='2026-12-08';
+setInterval(tick,1000);tick();
+
+// Wishes
+// Friends’ wishes: add new ones to this list as {n:'Name',m:'Message'}
+const FRIEND_WISHES=[
+{n:'Grace',m:`Happy birthday, Omoteee! ❤️
+
+My beautiful, sweet girl! Welcome to adulthood, welcome to 20 years, welcome to your twenties! 😂❤️
+
+I love you so much, baby. I wish you a lovely year ahead, a blossoming, beautiful and sweet year filled with happiness, love and endless blessings.
+
+Cheers to 20!🥂❤️ Muah Muah.
+
+Love you, bye!`},
+{n:'OlaSinmi',m:`Happy Birthday Simi,
+
+Welcome to the second floor, I pray you live long in wealth and good health. Thank you for all you do. Take the day off and if they ask who approved, tell them i approved it.
+
+Cheers to 20. Have a wonderful year ahead. God bless you`},
+{n:'Fortune',m:`Happy Birthday, Omotee! ❤️🎉
+
+Today, I celebrate you and the beautiful person that you are. May this new chapter bring you greater opportunities, beautiful experiences, genuine happiness and countless reasons to be grateful. May God continue to guide your steps, bless the works of your hands and surround you with His love and favour.
+
+May you keep growing, flourishing and becoming all that God has called you to be. Here's to a beautiful year filled with answered prayers, new beginnings and unforgettable moments.
+
+Have an amazing birthday! ❤️🥳`}
+];
+let wishes=[];try{wishes=JSON.parse(store.get('wishes')||'[]')}catch(e){}
+function drawWishes(){$('wishes').innerHTML=FRIEND_WISHES.concat(wishes).map(w=>`<div class="wish">${esc(w.m)}<br><small>— ${esc(w.n)}</small></div>`).join('')}
+function addWish(){
+  const n=$('wn').value.trim()||'A friend',m=$('wm').value.trim();if(!m)return;
+  wishes.unshift({n,m});store.set('wishes',JSON.stringify(wishes));$('wm').value='';drawWishes();boom(60);
+}
+drawWishes();
+
+// Confetti
+const cv=$('cv'),cx=cv.getContext('2d');let P=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(n=160){
+  const cols=['#f26a1b','#f5a623','#8b4a22','#ffd199','#c8641e'];
+  for(let i=0;i<n;i++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:4+Math.random()*6,c:cols[i%5],a:Math.random()*6});
+  if(!run){run=true;requestAnimationFrame(loop)}
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.y<cv.height+20);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore()});
+  if(P.length)requestAnimationFrame(loop);else run=false;
+}
+function openGift(){const g=$('gb');if(g.classList.contains('open'))return;g.classList.add('open');boom(80);setTimeout(()=>{$('wsh').style.display='';$('cfb').style.display='';const r=$('reveal');r.style.display='block';r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'center'});boom(260)},900)}
+</script>
+</body>
+</html>
